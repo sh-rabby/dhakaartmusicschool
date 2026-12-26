@@ -44,7 +44,7 @@ export default function Pillars() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-3">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB]/25 text-xs font-bold uppercase tracking-wider mb-3">
               {pillarsData.eyebrow}
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#14213D] leading-[1.1]">
