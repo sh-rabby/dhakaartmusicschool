@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-bengali: "Noto Serif Bengali", Georgia, serif;
+
+  --color-cream: #FFFBF5;
+  --color-navy: #14213D;
+  --color-coral: #E05A47;
+  --color-coral-tint: #FEF2F0;
+  --color-cobalt: #2563EB;
+  --color-cobalt-tint: #EFF6FF;
+  --color-ochre: #F59E0B;
+  --color-ochre-tint: #FFFBEB;
+  --color-teal: #0F766E;
+  --color-teal-tint: #F0FDFA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFBF5;
+    color: #14213D;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-bengali {
+    font-family: var(--font-bengali);
+  }
+}
+
+/* Tactile European/USA cultural studio offset shadows */
+.shadow-tactile-navy {
+  box-shadow: 0 10px 30px -10px rgba(20, 33, 61, 0.12), 6px 6px 0px 0px rgba(20, 33, 61, 0.08);
+}
+
+.shadow-tactile-coral {
+  box-shadow: 0 14px 32px -12px rgba(224, 90, 71, 0.22), 6px 6px 0px 0px #FEF2F0;
+}
+
+.shadow-tactile-cobalt {
+  box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.2), 6px 6px 0px 0px #EFF6FF;
+}
+
+.shadow-tactile-ochre {
+  box-shadow: 0 14px 32px -12px rgba(245, 158, 11, 0.22), 6px 6px 0px 0px #FFFBEB;
+}
+
+.shadow-tactile-teal {
+  box-shadow: 0 14px 32px -12px rgba(15, 118, 110, 0.2), 6px 6px 0px 0px #F0FDFA;
+}
+
+/* Subtle dot grid texture for art studio feel */
+.bg-studio-dots {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Marquee animation fallback + pause on hover */
+@keyframes dams-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-dams-marquee {
+  display: flex;
+  width: max-content;
+  animation: dams-marquee 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-dams-marquee,
+.marquee-wrapper:focus-within .animate-dams-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-dams-marquee {
+    animation: none;
+  }
+}
